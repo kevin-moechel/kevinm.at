@@ -22,8 +22,6 @@ export default function Hero() {
   return (
     <section id="hero">
       <Card>
-        {/* Subtle animated background pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-transparent to-indigo-100/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 dark:from-blue-900/20 dark:via-transparent dark:to-indigo-900/20" />
         <CardHeader className="flex flex-row items-start justify-between">
           <div className="flex items-center gap-6">
             <picture>
