@@ -1,3 +1,4 @@
+import { Compass } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 
 const beliefs = [
@@ -5,7 +6,7 @@ const beliefs = [
     id: 'avoid-formal-process',
     title: 'Avoid formal process',
     description:
-      "The only valid reason to introduce a process is a growing org. Every other process's purpose is to hide a real problem - which is harder to fix.",
+      "The only valid reason to introduce a process is a growing org. Every other process's purpose is to hide a real problem which is more difficult to solve.",
   },
   {
     id: 'favor-local-decision-making',
@@ -41,37 +42,43 @@ const beliefs = [
 
 export default function Beliefs() {
   return (
-    <section className="mt-8" id="beliefs">
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="font-semibold text-xl">
-              My principles to build a great software organization
-            </h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4">
-            {beliefs.map((belief) => (
-              <Card
-                className="gap-2 bg-background duration-200 hover:shadow-lg"
-                key={belief.id}
-              >
-                <CardHeader>
-                  <CardTitle>
-                    <h3 className="font-medium">{belief.title}</h3>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="max-w-[50ch] whitespace-pre-line break-words text-muted-foreground text-sm">
-                    {belief.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+    <section className="mt-10 space-y-6 py-14" id="beliefs">
+      {/* Text */}
+      <div className="space-y-4 text-center">
+        <div className="inline-flex items-center gap-2">
+          <Compass className="h-6 w-6 text-primary" />
+          <span className="font-medium text-primary text-sm uppercase tracking-wide">
+            Leadership Philosophy
+          </span>
+        </div>
+        <h2 className="font-semibold text-3xl">
+          My principles to build a great software organization
+        </h2>
+        <p className="text-center text-lg text-muted-foreground leading-relaxed">
+          Core beliefs that guide how I approach engineering leadership and team
+          building.
+        </p>
+      </div>
+      {/* Belief Cards */}
+      <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
+        {beliefs.map((belief) => (
+          <Card
+            className="hover:-translate-y-1 gap-2 duration-200 hover:shadow-lg"
+            key={belief.id}
+          >
+            <CardHeader>
+              <CardTitle>
+                <h3 className="font-semibold text-lg">{belief.title}</h3>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="whitespace-pre-line break-words text-muted-foreground">
+                {belief.description}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </section>
   );
 }
