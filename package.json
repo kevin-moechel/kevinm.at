@@ -1,5 +1,5 @@
 {
-  "name": "my-better-t-app",
+  "name": "kevinm.at",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -12,19 +12,15 @@
     "check-types": "pnpm -r check-types",
     "dev:native": "pnpm --filter native dev",
     "dev:web": "pnpm --filter web dev",
-    "dev:server": "pnpm --filter server dev"
+    "dev:server": "pnpm --filter server dev",
+    "lint": "ultracite lint",
+    "format": "ultracite format"
   },
   "dependencies": {},
   "devDependencies": {
     "@biomejs/biome": "2.1.2",
     "ultracite": "5.1.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.1.2"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "npx ultracite format"
-    ]
+    "husky": "^9.1.7"
   },
   "packageManager": "pnpm@10.9.0"
 }
