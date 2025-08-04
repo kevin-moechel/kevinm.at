@@ -9,9 +9,10 @@ import { Button } from './ui/button';
 
 type ModeToggleProps = {
   variant?: 'ghost' | 'outline';
+  className?: string;
 };
 
-export function ModeToggle({ variant = 'ghost' }: ModeToggleProps) {
+export function ModeToggle({ variant = 'ghost', className }: ModeToggleProps) {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -71,7 +72,12 @@ export function ModeToggle({ variant = 'ghost' }: ModeToggleProps) {
   };
 
   return (
-    <Button onClick={toggleTheme} size="icon" variant={variant}>
+    <Button
+      className={className}
+      onClick={toggleTheme}
+      size="icon"
+      variant={variant}
+    >
       <Sun className={`${!isDark && 'hidden'}`} />
       <Moon className={`${isDark && 'hidden'}`} />
       <span className="sr-only">

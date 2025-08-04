@@ -1,4 +1,4 @@
-import { Calendar, Download, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import { ModeToggle } from '@/components/mode-toggle';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +17,11 @@ const socialLinks = [
     icon: Icons.linkedin,
     label: 'LinkedIn',
   },
+  {
+    href: 'https://github.com/kevin-moechel',
+    icon: Icons.gitHub,
+    label: 'GitHub',
+  },
 ];
 
 export default function Hero2() {
@@ -25,7 +30,7 @@ export default function Hero2() {
       <Card>
         <CardContent className="flex w-full flex-col gap-6 p-4 text-center sm:p-6 lg:gap-8 lg:p-8 lg:text-left">
           {/* Status Badge */}
-          <div className="flex w-full items-center justify-center gap-2">
+          <div className="flex w-full items-center justify-center gap-2 lg:justify-start">
             <div className="h-3 w-3 animate-pulse rounded-full bg-green-500" />
             <Badge
               className="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300"
@@ -72,10 +77,9 @@ export default function Hero2() {
             <h3 className="font-semibold text-sm uppercase tracking-wide">
               Core Expertise
             </h3>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
               {[
                 'Engineering Leadership',
-                'Team Scaling',
                 'Technical Strategy',
                 'Culture Building',
                 'Product Development',
@@ -89,19 +93,17 @@ export default function Hero2() {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col gap-4 pt-4 sm:flex-row">
-            <Button>
-              <Calendar className="mr-2 h-4 w-4" />
-              Schedule a Call
-            </Button>
-            <Button variant="outline">
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
+          <div>
+            <Button asChild size="lg">
+              <a href="mailto:kevin@moechel.com">
+                <Mail className="mr-2 h-4 w-4" />
+                Send me an e-mail
+              </a>
             </Button>
           </div>
 
           {/* Contact Info */}
-          <div className="flex flex-wrap items-center gap-6 border-t pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-6 border-t pt-4 lg:justify-start">
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4" />
               <span className="text-sm">Linz, Austria</span>
@@ -109,7 +111,7 @@ export default function Hero2() {
             <div className="flex items-center gap-4">
               {socialLinks.map((link) => (
                 <Button
-                  className="h-8 w-8 fill-foreground p-0"
+                  className="h-8 w-8 fill-foreground p-0 hover:text-foreground"
                   key={link.label}
                   size="sm"
                   variant="ghost"
@@ -117,7 +119,10 @@ export default function Hero2() {
                   <link.icon className="h-4 w-4" />
                 </Button>
               ))}
-              <ModeToggle variant="outline" />
+              <ModeToggle
+                className="hover:bg-accent hover:text-foreground dark:hover:bg-accent/50"
+                variant="outline"
+              />
             </div>
           </div>
         </CardContent>

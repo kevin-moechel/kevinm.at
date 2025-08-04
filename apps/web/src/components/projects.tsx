@@ -1,4 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { FolderOpen } from 'lucide-react';
+import { AnimatedCard } from '@/components/animated-card';
+import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SectionHeading } from '@/components/ui/section-heading';
 
 const projects = [
   {
@@ -25,44 +28,45 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="mt-8" id="projects">
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h2 className="font-semibold text-xl">Projects</h2>
-          </CardTitle>
-          <p className="text-muted-foreground">A few things I've built.</p>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {projects.map((project) => (
-              <Card
-                className="group overflow-hidden p-0 transition-shadow hover:shadow-md"
-                key={project.id}
-              >
-                <a className="block" href={project.href}>
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-muted">
-                    <picture>
-                      <img
-                        alt={project.image.alt}
-                        className="h-full w-full object-cover transition-transform group-hover:scale-[1.03]"
-                        loading="lazy"
-                        src={project.image.src}
-                      />
-                    </picture>
-                  </div>
-                  <div className="p-4">
-                    <div className="font-medium">{project.title}</div>
-                    <div className="text-muted-foreground text-sm">
-                      {project.description}
-                    </div>
-                  </div>
-                </a>
-              </Card>
-            ))}
+    <section className="space-y-6 pt-30" id="projects">
+      {/* Text */}
+      <SectionHeading
+        description="Engineering is innovation. Staying on top of trends is crucial. Also, I like to build things."
+        icon={FolderOpen}
+        label="Side Projects"
+        title="Staying on top of trends"
+      />
+      {/* Project Cards */}
+      <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
+        {projects.map((project) => (
+          <div className="flex h-full w-full" key={project.id}>
+            <AnimatedCard className="flex h-full w-full flex-1 flex-col gap-2 overflow-hidden">
+              <a className="block h-full" href={project.href}>
+                <div className="aspect-[16/9] w-full overflow-hidden bg-muted">
+                  <picture>
+                    <img
+                      alt={project.image.alt}
+                      className="h-full w-full object-cover transition-transform group-hover:scale-[1.03]"
+                      loading="lazy"
+                      src={project.image.src}
+                    />
+                  </picture>
+                </div>
+                <CardHeader className="flex-0">
+                  <CardTitle>
+                    <h3 className="font-semibold text-lg">{project.title}</h3>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-1 flex-col justify-between">
+                  <p className="whitespace-pre-line break-words text-muted-foreground">
+                    {project.description}
+                  </p>
+                </CardContent>
+              </a>
+            </AnimatedCard>
           </div>
-        </CardContent>
-      </Card>
+        ))}
+      </div>
     </section>
   );
 }

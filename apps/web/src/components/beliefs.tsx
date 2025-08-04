@@ -1,5 +1,7 @@
 import { Compass } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { AnimatedCard } from '@/components/animated-card';
+import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SectionHeading } from '@/components/ui/section-heading';
 
 const beliefs = [
   {
@@ -42,41 +44,31 @@ const beliefs = [
 
 export default function Beliefs() {
   return (
-    <section className="mt-10 space-y-6 py-14" id="beliefs">
+    <section className="space-y-6 pt-30" id="beliefs">
       {/* Text */}
-      <div className="space-y-4 text-center">
-        <div className="inline-flex items-center gap-2">
-          <Compass className="h-6 w-6 text-primary" />
-          <span className="font-medium text-primary text-sm uppercase tracking-wide">
-            Leadership Philosophy
-          </span>
-        </div>
-        <h2 className="font-semibold text-3xl">
-          My principles to build a great software organization
-        </h2>
-        <p className="text-center text-lg text-muted-foreground leading-relaxed">
-          Core beliefs that guide how I approach engineering leadership and team
-          building.
-        </p>
-      </div>
+      <SectionHeading
+        description="Core beliefs that guide how I approach engineering leadership and team building."
+        icon={Compass}
+        label="Leadership Philosophy"
+        title="Principles to build a great software organization"
+      />
       {/* Belief Cards */}
       <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
         {beliefs.map((belief) => (
-          <Card
-            className="hover:-translate-y-1 gap-2 duration-200 hover:shadow-lg"
-            key={belief.id}
-          >
-            <CardHeader>
-              <CardTitle>
-                <h3 className="font-semibold text-lg">{belief.title}</h3>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="whitespace-pre-line break-words text-muted-foreground">
-                {belief.description}
-              </p>
-            </CardContent>
-          </Card>
+          <div className="flex h-full w-full" key={belief.id}>
+            <AnimatedCard className="flex h-full w-full flex-1 flex-col gap-2">
+              <CardHeader className="flex-0">
+                <CardTitle>
+                  <h3 className="font-semibold text-lg">{belief.title}</h3>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col justify-between">
+                <p className="whitespace-pre-line break-words text-muted-foreground">
+                  {belief.description}
+                </p>
+              </CardContent>
+            </AnimatedCard>
+          </div>
         ))}
       </div>
     </section>
